@@ -1,0 +1,64 @@
+import { cn } from "cn";
+
+
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import Image from "next/image";
+import { ProductResponseType } from "@/lib/products/product-type";
+import { Price, PriceValue } from "./price";
+
+
+const ProductCardComponent = ({images, title,description, price }:ProductResponseType) => {
+  
+  const PLACEHOLDER = '/assets/placeholder.png'
+  const imageSrc = images && images.length > 0 && images[0] ? images[0] : PLACEHOLDER; 
+
+  // The parent list already wraps this card in a <Link>; an inner <a> here
+  // produced invalid nested anchors and a hydration error.
+  return (
+    <div
+      className={cn(
+        "block max-w-md transition-opacity hover:opacity-80"
+      )}
+    >
+      <Card className="h-full overflow-hidden p-0">
+        <CardHeader className="relative block p-0">
+          <AspectRatio ratio={1.268115942} className="overflow-hidden">
+            <Image
+              src={imageSrc}
+              alt={title}
+              width={500}
+              height={500}
+              className="block size-full object-cover object-center"
+            />
+          </AspectRatio>
+        </CardHeader>
+        <CardContent className="flex h-full flex-col gap-4 pb-6">
+          <CardTitle className="text-xl font-semibold">
+            {title}
+          </CardTitle>
+          <CardDescription className="font-medium text-muted-foreground">
+            {description}
+          </CardDescription>
+          <div className="mt-auto flex gap-4">
+              <PriceValue
+                price={price}
+                variant="regular"
+                className="text-red-500 font-bold ml-2"
+              />
+              <PriceValue price={price} variant="sale" />
+            
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export { ProductCardComponent };
